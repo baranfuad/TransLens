@@ -5,10 +5,9 @@
 
 ## From a release
 Prebuilt downloads are published on the
-[Releases page](https://github.com/baranfuad/TransLens/releases) when a version is released.
-If no release is listed yet, use **From source** below.
+[Releases page](https://github.com/baranfuad/TransLens/releases/latest).
 
-1. Download the latest `TransLens.dmg`.
+1. Download the latest `TransLens-<version>.dmg` (for example `TransLens-1.0.0.dmg`).
 2. Open the `.dmg` and drag **TransLens** into your **Applications** folder.
 3. Launch it. If the build is not notarized, macOS Gatekeeper blocks the first launch.
    To allow it: right-click the app -> **Open** -> confirm **Open**, or go to

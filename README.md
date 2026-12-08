@@ -10,6 +10,15 @@ A native, menu-bar translation and OCR tool for macOS. Select text in any app or
 the screen, and TransLens translates it on-device with Apple's Translation framework. No accounts,
 no API keys, and your text never leaves your Mac.
 
+<p align="center">
+  <img src="docs/screenshots/translate.png" alt="Translation window" width="300">
+  <img src="docs/screenshots/settings.png" alt="Settings" width="300">
+</p>
+<p align="center">
+  <img src="docs/screenshots/about.png" alt="About" width="300">
+</p>
+<p align="center"><sub>Screenshots use demo text.</sub></p>
+
 ## Why this exists
 
 Translating a sentence on a Mac usually means copying it, opening a browser tab, pasting it into a
@@ -88,6 +97,9 @@ See [BUILD.md](BUILD.md) for requirements and details.
 
 - macOS 15.0 or later (required by Apple's Translation framework)
 - (To build) Xcode 16+ and Swift 6
+
+For how selection capture, OCR and translation work under the hood, see
+[ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Contributing
 
