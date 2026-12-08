@@ -4,9 +4,12 @@ import XCTest
 @MainActor
 final class DraftServiceTests: XCTestCase {
     
-    override func setUp() async throws {
-        try await super.setUp()
-        DraftService.shared.clearDraft()
+    override func setUp() {
+        super.setUp()
+        // XCTest calls setUp on the main thread.
+        MainActor.assumeIsolated {
+            DraftService.shared.clearDraft()
+        }
     }
     
     func testSaveAndLoadDraft() {
