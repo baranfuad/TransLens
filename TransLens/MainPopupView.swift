@@ -428,10 +428,10 @@ struct MainPopupView: View {
     
     private func startOCR() {
         isCapturing = true
-        ScreenCaptureService.shared.captureScreenArea { image in
+        ScreenCaptureService.shared.captureScreenArea { data in
             Task { @MainActor in
                 self.isCapturing = false
-                guard let image = image else {
+                guard let data, let image = NSImage(data: data) else {
                     self.showError("error.captureFailed")
                     return
                 }
