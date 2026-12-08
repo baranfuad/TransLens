@@ -1,0 +1,64 @@
+name: TransLens
+options:
+  bundleIdPrefix: com.baranfuad
+  deploymentTarget:
+    macOS: "15.0"
+  xcodeVersion: "26.0"
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: NO
+
+targets:
+  TransLens:
+    type: application
+    platform: macOS
+    scheme:
+      testTargets:
+        - TransLensTests
+        - TransLensUITests
+      gatherCoverageData: false
+    sources:
+      - TransLens
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.baranfuad.translens
+        CODE_SIGN_ENTITLEMENTS: TransLens.entitlements
+        INFOPLIST_FILE: TransLens/Info.plist
+        PRODUCT_NAME: TransLens
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        COMBINE_HIDPI_IMAGES: YES
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: NO
+
+  TransLensTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - TransLensTests
+    dependencies:
+      - target: TransLens
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.baranfuad.translens.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/TransLens.app/Contents/MacOS/TransLens"
+
+  TransLensUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - TransLensUITests
+    dependencies:
+      - target: TransLens
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.baranfuad.translens.uitests
+        GENERATE_INFOPLIST_FILE: YES
