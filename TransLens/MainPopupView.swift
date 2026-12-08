@@ -554,8 +554,10 @@ struct MainPopupView: View {
     
     private func scheduleAutoSave() {
         saveTimer?.invalidate()
-        saveTimer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: false) { [self] _ in
-            DraftService.shared.saveDraft(input: inputText, output: translatedText)
+        saveTimer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: false) { _ in
+            DispatchQueue.main.async {
+                DraftService.shared.saveDraft(input: self.inputText, output: self.translatedText)
+            }
         }
     }
     
