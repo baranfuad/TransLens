@@ -1,5 +1,6 @@
 import XCTest
 
+@MainActor
 final class TransLensUITests: XCTestCase {
     
     func testMainWindowLaunches() {
